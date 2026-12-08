@@ -1,0 +1,24 @@
+{
+  "max_seconds": 15,
+  "ssl_warn_days": 14,
+  "fail_threshold": 2,
+  "reminder_hours": 6,
+  "forbidden": [
+    "Fatal error",
+    "Error establishing a database connection",
+    "There has been a critical error",
+    "Parse error"
+  ],
+  "sites": [
+    {
+      "name": "Staging CCom",
+      "base": "https://staging.ccomdigital.in",
+      "pages": [
+        { "path": "/", "must_contain": "C Com Enterprises Pvt. Ltd" },
+        { "path": "/wp-json/", "must_contain": "namespaces" },
+        { "path": "/contact-us/", "must_contain": "C Com Enterprises Pvt. Ltd" },
+        { "path": "/health.php", "must_contain": "HEALTH_OK" }
+      ]
+    }
+  ]
+}
