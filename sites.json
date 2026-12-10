@@ -14,7 +14,7 @@
       "name": "Staging CCom",
       "base": "https://staging.ccomdigital.in",
       "pages": [
-        { "path": "/", "must_contain": "zzzxxx123" },
+        { "path": "/", "must_contain": "C Com Enterprises Pvt. Ltd" },
         { "path": "/wp-json/", "must_contain": "namespaces" },
         { "path": "/contact-us/", "must_contain": "C Com Enterprises Pvt. Ltd" },
         { "path": "/health.php", "must_contain": "HEALTH_OK" }
