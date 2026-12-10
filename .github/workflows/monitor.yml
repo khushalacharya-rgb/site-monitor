@@ -31,7 +31,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
+      - name: Show runner IP
+        run: curl -s https://api.ipify.org; echo
       - name: Run checks
         env:
           MAIL_USER: ${{ secrets.MAIL_USER }}
