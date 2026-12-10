@@ -1,0 +1,54 @@
+name: Site monitor
+
+on:
+  schedule:
+    - cron: "3-58/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: site-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore saved state
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch --depth=1 origin data
+            git checkout FETCH_HEAD -- .
+          else
+            echo "No saved state yet (first run)"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run checks
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          HEARTBEAT_URL: ${{ secrets.HEARTBEAT_URL }}
+        run: python run_once.py
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "site-monitor"
+          git config user.email "site-monitor@users.noreply.github.com"
+          files=$(ls state.json history.csv daily_sent.txt 2>/dev/null || true)
+          if [ -z "$files" ]; then exit 0; fi
+          git checkout --orphan data-new
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add -f $files
+          git commit -m "state $(date -u +%FT%TZ)" >/dev/null
+          git push -f origin data-new:data
