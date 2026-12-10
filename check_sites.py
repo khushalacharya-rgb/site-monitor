@@ -268,6 +268,8 @@ def main():
         extra = f" | 24h uptime {up}%" if up is not None else ""
         warn = f" | ⚠ {'; '.join(warnings)}" if warnings else ""
         summary_lines.append(f"{flag} {name}{extra}{warn}")
+        for p in problems:
+            print(f"   - {p}")
 
     save_state(state)
     if summary_mode:
