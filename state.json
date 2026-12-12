@@ -1,0 +1,81 @@
+{
+  "Staging CCom": {
+    "status": "down",
+    "fails": 2,
+    "since": "2026-12-12T04:31:53.021897+00:00",
+    "last_alert": "2026-12-12T04:31:53.021897+00:00",
+    "warnings": [],
+    "ssl": {
+      "host": "staging.ccomdigital.in",
+      "expires": "2027-03-07T07:29:41+00:00",
+      "issued": "2026-12-07T07:29:42+00:00",
+      "issuer": "Let's Encrypt",
+      "issuer_cn": "YR2",
+      "days": 86
+    },
+    "ssl_days": 86,
+    "ssl_sent": [],
+    "problems": [
+      "https://staging.ccomdigital.in/ -> <urlopen error timed out>",
+      "https://staging.ccomdigital.in/wp-json/ -> <urlopen error timed out>",
+      "https://staging.ccomdigital.in/contact-us/ -> <urlopen error timed out>",
+      "https://staging.ccomdigital.in/health.php -> <urlopen error timed out>",
+      "SSL check failed: timed out"
+    ],
+    "ssl_error": "timed out"
+  },
+  "Control example.com": {
+    "status": "up",
+    "fails": 0,
+    "since": null,
+    "last_alert": null,
+    "warnings": [],
+    "ssl": {
+      "host": "example.com",
+      "expires": "2027-02-22T23:53:08+00:00",
+      "issued": "2026-11-24T23:48:34+00:00",
+      "issuer": "SSL Corporation",
+      "issuer_cn": "Cloudflare TLS Issuing ECC CA 3",
+      "days": 72
+    },
+    "ssl_days": 72,
+    "ssl_sent": [],
+    "problems": []
+  },
+  "Painful Periods": {
+    "status": "up",
+    "fails": 0,
+    "since": null,
+    "last_alert": null,
+    "warnings": [],
+    "ssl": {
+      "host": "painfulperiods.in",
+      "expires": "2027-04-30T23:59:59+00:00",
+      "issued": "2026-10-14T00:00:00+00:00",
+      "issuer": "DigiCert Inc",
+      "issuer_cn": "RapidSSL TLS RSA CA G1",
+      "days": 141
+    },
+    "ssl_days": 141,
+    "ssl_sent": [],
+    "problems": []
+  },
+  "Onco-Life Hospitals": {
+    "status": "up",
+    "fails": 0,
+    "since": null,
+    "last_alert": null,
+    "warnings": [],
+    "ssl": {
+      "host": "oncolifehospitals.com",
+      "expires": "2027-01-23T03:18:34+00:00",
+      "issued": "2026-10-25T03:18:35+00:00",
+      "issuer": "Let's Encrypt",
+      "issuer_cn": "YE2",
+      "days": 43
+    },
+    "ssl_days": 43,
+    "ssl_sent": [],
+    "problems": []
+  }
+}
